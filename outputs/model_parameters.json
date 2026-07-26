@@ -1,0 +1,29 @@
+{
+  "description": "First-order-plus-gain model per output variable. steady_state(choke) = a*choke + b. y(t) = y_prev + (y_ss_new - y_prev)*(1 - exp(-t/tau)).",
+  "variables": {
+    "OilRate_bbl_hr": {
+      "gain_a": 1.8195844748858443,
+      "gain_b": 38.82819634703191,
+      "gain_r2": 0.9998110468774271,
+      "tau_hr": 5.445730936815753
+    },
+    "WHP_psi": {
+      "gain_a": -1.5330593607305942,
+      "gain_b": 316.7404566210045,
+      "gain_r2": 0.9872766508991724,
+      "tau_hr": 6.977499205731521
+    },
+    "FLP_psi": {
+      "gain_a": -0.972123287671232,
+      "gain_b": 218.10979452054787,
+      "gain_r2": 0.9993096869735435,
+      "tau_hr": 6.869222568220522
+    },
+    "BHP_psi": {
+      "gain_a": -7.091579908675799,
+      "gain_b": 3352.596255707762,
+      "gain_r2": 0.9847769141739139,
+      "tau_hr": 9.46636144181003
+    }
+  }
+}

@@ -1,0 +1,276 @@
+/* ---------------- Landing page ---------------- */
+/* Reuses the color/font tokens already defined in :root inside App.css
+   (--bg, --blue-400, --font-display, --font-mono, etc.) so the landing
+   page and dashboard read as one continuous product, not two skins. */
+
+.landing {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 22px 40px 70px;
+  animation: fade-slide-in 0.5s ease both;
+}
+
+.landing-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 2px 30px;
+}
+
+.landing-well {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.well-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3ee089;
+  box-shadow: 0 0 0 3px rgba(62,224,137,0.18);
+}
+
+.landing-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--blue-300);
+}
+
+.landing-live-badge .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue-400);
+  box-shadow: 0 0 0 3px rgba(94,200,255,0.18);
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+
+/* ---- Two-column hero grid ---- */
+.landing-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .landing-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+.landing-copy h1 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0 0 20px;
+}
+
+.landing-copy h1 .accent { color: var(--blue-400); }
+
+.landing-sub {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  max-width: 46ch;
+  margin-bottom: 30px;
+}
+
+.landing-specs {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 20px;
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  min-width: 130px;
+}
+
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.spec-value {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--blue-300);
+}
+
+.landing-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.landing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  background: var(--blue-500);
+  color: #00131d;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.landing-cta:hover {
+  background: var(--blue-300);
+  box-shadow: 0 0 22px rgba(56,189,248,0.45);
+}
+
+.landing-cta:active { transform: scale(0.98); }
+
+.cta-arrow {
+  transition: transform 0.15s ease;
+}
+
+.landing-cta:hover .cta-arrow { transform: translateX(3px); }
+
+.landing-cta-hint {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.landing-cta-hint b { color: var(--text-muted); }
+
+/* ---- Hero readout card ---- */
+.landing-hero-card {
+  background: rgba(7,11,18,0.8);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 26px 22px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 40px rgba(0,0,0,0.35);
+}
+
+.hero-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.hero-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.hero-card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #3ee089;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3ee089;
+  box-shadow: 0 0 0 3px rgba(62,224,137,0.18);
+}
+
+.hero-card-value {
+  font-family: var(--font-mono);
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.hero-card-unit {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.hero-card-target {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 18px;
+}
+
+.hero-card-target b { color: var(--blue-300); }
+
+.spark-svg {
+  width: 100%;
+  height: 90px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.hero-card-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sub-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--line-soft);
+  border-radius: 9px;
+}
+
+.sub-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.sub-value {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #3ee089;
+}
